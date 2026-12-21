@@ -4,18 +4,22 @@ import requests
 import time
 import os
 
-# API configuration
-API_URL = os.getenv(
-    "API_URL",
-    "http://127.0.0.1:8000"
-)
-
 # Page configuration
 st.set_page_config(
     page_title="SupportDesk AI",
     page_icon="🤖",
     layout="wide"
 )
+
+# API configuration
+API_URL = st.secrets.get(
+    "API_URL",
+    os.getenv(
+        "API_URL",
+        "http://127.0.0.1:8000"
+    )
+).rstrip("/")
+
 
 # Custom CSS
 st.markdown("""
@@ -174,6 +178,12 @@ if user_input:
 
                 bot_reply = (
                     "Unable to connect to the support server. "
+                    "Please try again."
+                )
+
+            except (ValueError, KeyError):
+                bot_reply = (
+                    "The support server returned an invalid response. "
                     "Please try again."
                 )
 
