@@ -5,6 +5,12 @@ An AI-powered customer support application built using Python, FastAPI, Google G
 
 The application uses Gemini function calling to understand customer requests and execute Python functions to handle common customer support operations such as checking orders, answering FAQs, creating support tickets, cancelling orders, and checking refund status.
 
+## 🚀 Live Demo
+
+**Try the application:** [AI Customer Support Agent](https://ai-customer-support-agent-sudilcrjdrmvpnc2afghhq.streamlit.app/)
+
+**Backend API:** [Render API Documentation](https://ai-customer-support-agent-g3ju.onrender.com/docs)
+
 ## Features
 
 - **Order Tracking:** Check order details and current order status using an order ID.
