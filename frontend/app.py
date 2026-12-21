@@ -1,4 +1,3 @@
-
 import streamlit as st
 import requests
 import time
@@ -19,6 +18,9 @@ API_URL = st.secrets.get(
         "http://127.0.0.1:8000"
     )
 ).rstrip("/")
+
+# Debug: Check which backend URL is being used
+st.write("Connected API URL:", API_URL)
 
 
 # Custom CSS
