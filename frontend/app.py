@@ -1,6 +1,14 @@
+
 import streamlit as st
 import requests
 import time
+import os
+
+# API configuration
+API_URL = os.getenv(
+    "API_URL",
+    "http://127.0.0.1:8000"
+)
 
 # Page configuration
 st.set_page_config(
@@ -87,6 +95,7 @@ with col1:
         '<div class="main-title">Customer Support</div>',
         unsafe_allow_html=True
     )
+
     st.markdown(
         '<div class="subtitle">How can we help you today?</div>',
         unsafe_allow_html=True
@@ -140,7 +149,7 @@ if user_input:
                 start_time = time.time()
 
                 response = requests.post(
-                    "http://127.0.0.1:8000/chat",
+                    f"{API_URL}/chat",
                     json={
                         "message": user_input,
                         "history": st.session_state.messages[:-1]
